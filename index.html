@@ -1,139 +1,237 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DOMOTING: soluciones de ingeniería, instrumentación, monitoreo estructural y tecnología especializada en Ecuador.">
-  <meta name="theme-color" content="#071321">
-  <title>DOMOTING | Ingeniería y Tecnología</title>
-  <style>
-    :root{--bg:#071321;--panel:#0d2033;--panel2:#102941;--text:#edf5ff;--muted:#a9bdd0;--cyan:#32d5ee;--blue:#388bff;--line:rgba(144,190,224,.18);--white:#fff}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
-    .nav{position:sticky;top:0;z-index:10;background:rgba(7,19,33,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-    .navin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.13em}.mark{width:38px;height:38px;border:1px solid var(--cyan);display:grid;place-items:center;color:var(--cyan);font-weight:900;transform:rotate(45deg);border-radius:8px}.mark span{transform:rotate(-45deg)}.brand small{display:block;font-size:9px;letter-spacing:.22em;color:var(--muted);font-weight:600}
-    .links{display:flex;gap:25px;font-size:13px;color:#c6d7e8}.links a:hover{color:var(--cyan)}.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 12px;border-radius:8px}
-    .hero{position:relative;overflow:hidden;padding:105px 0 92px;background:radial-gradient(ellipse at 78% 28%,rgba(35,145,218,.2),transparent 36%),linear-gradient(125deg,#071321 25%,#0a1e32 100%)}
-    .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(78,164,215,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(78,164,215,.07) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to right,transparent,black)}
-    .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(42px,6vw,74px);line-height:1.04;letter-spacing:-.045em;margin:18px 0 22px}.hero h1 em{font-style:normal;color:var(--cyan)}.lead{max-width:610px;color:#b8cadd;font-size:17px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:5px;font-size:13px;font-weight:800;letter-spacing:.04em;transition:.2s}.primary{background:linear-gradient(100deg,var(--cyan),#4e9dff);color:#061321}.secondary{border:1px solid rgba(165,205,235,.35);color:#eaf6ff}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-    .visual{min-height:370px;position:relative;display:grid;place-items:center}.orb{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(50,213,238,.42);background:radial-gradient(circle at 50% 50%,rgba(50,213,238,.17),rgba(20,76,120,.08) 45%,transparent 68%);box-shadow:0 0 80px rgba(36,165,220,.13),inset 0 0 55px rgba(50,213,238,.09);position:relative}.orb:before,.orb:after{content:"";position:absolute;inset:11%;border:1px solid rgba(50,213,238,.25);border-radius:50%;transform:rotateX(68deg) rotate(25deg)}.orb:after{inset:23%;transform:rotateX(68deg) rotate(-35deg)}.core{position:absolute;inset:39%;border-radius:50%;background:linear-gradient(135deg,#32d5ee,#2872e8);box-shadow:0 0 55px rgba(50,213,238,.7)}.orbit-label{position:absolute;background:rgba(8,27,45,.9);border:1px solid var(--line);padding:11px 14px;border-radius:6px;font-size:11px;letter-spacing:.1em;color:#cceaff}.ol1{top:14%;right:-2%}.ol2{bottom:14%;left:-5%}
-    section{padding:86px 0}.section-head{max-width:720px;margin-bottom:38px}.section-head h2{font-size:clamp(29px,4vw,44px);line-height:1.13;margin:12px 0}.section-head p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{padding:25px;background:linear-gradient(145deg,rgba(17,43,66,.92),rgba(10,28,45,.9));border:1px solid var(--line);border-radius:8px;min-height:225px}.icon{width:42px;height:42px;border:1px solid rgba(50,213,238,.5);color:var(--cyan);display:grid;place-items:center;border-radius:7px;font-size:19px}.card h3{font-size:18px;margin:19px 0 8px}.card p{color:var(--muted);font-size:14px;margin:0}.about{background:#091a2a;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}.about-panel{padding:30px;border:1px solid rgba(50,213,238,.28);background:linear-gradient(145deg,#102b43,#0b1b2c);border-radius:8px}.stat{font-size:35px;color:var(--cyan);font-weight:850;line-height:1}.stat-caption{font-size:12px;color:var(--muted);margin-top:8px}.about h2{font-size:clamp(29px,4vw,42px);line-height:1.15;margin:12px 0}.about p{color:var(--muted)}.pillrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.pill{font-size:11px;padding:7px 10px;border:1px solid var(--line);border-radius:30px;color:#c8deef}
-    .equipment{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}.equip{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.equip h3{margin:0 0 8px}.equip p{margin:0;color:var(--muted);font-size:14px}.projects{background:linear-gradient(180deg,#091a2a,#071321)}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project{min-height:185px;padding:23px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(27,76,112,.45),rgba(10,27,44,.9));display:flex;flex-direction:column;justify-content:flex-end}.project span{color:var(--cyan);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.project h3{margin:7px 0 0;font-size:18px}
-    .cta{padding:55px;background:linear-gradient(110deg,rgba(31,139,176,.2),rgba(35,100,180,.18));border:1px solid rgba(50,213,238,.3);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{font-size:clamp(25px,3vw,36px);line-height:1.15;margin:9px 0}.cta p{color:var(--muted);margin:0}.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}.contactbox{padding:27px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.contactbox p{color:var(--muted);font-size:14px}.contactline{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}.contactline:last-child{border:0}.contactline strong{display:block;color:var(--cyan);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
-    footer{border-top:1px solid var(--line);padding:27px 0;color:#8da5ba;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-    @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:#091a2a;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.hero{padding:75px 0 55px}.hero-grid,.about-grid,.contact{grid-template-columns:1fr}.visual{min-height:300px}.cards,.project-grid{grid-template-columns:1fr 1fr}.about-grid{gap:30px}.cta{padding:30px;align-items:flex-start;flex-direction:column}}
-    @media(max-width:520px){.wrap{width:min(100% - 30px,1160px)}section{padding:65px 0}.cards,.equipment,.project-grid{grid-template-columns:1fr}.hero h1{font-size:43px}.visual{min-height:260px}.orb{width:245px}.ol1{right:0}.ol2{left:0}.cta{padding:24px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DOMOTING Construcción y Tecnología</title>
+<meta name="claude:search" content="Página corporativa de una empresa de construcción y tecnología. Presenta servicios de obras civiles y edificación, un catálogo de equipos por tecnología (ensayos no destructivos, robótica e inspección) y un formulario de contacto que abre WhatsApp. Estilo de plano técnico con acentos naranja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F3F4; --surface:#FFFFFF; --ink:#13232F; --muted:#4A5C68; --line:#C9D1D6;
+  --accent:#E8590C; --accent-ink:#FFFFFF; --band:#13232F; --band-ink:#F1F3F4; --grid:rgba(19,35,47,.07);
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1A23;--surface:#16262F;--ink:#E8EDF0;--muted:#9FB0BA;--line:#2B3F4B;--accent:#FF7A33;--accent-ink:#0E1A23;--band:#091219;--band-ink:#E8EDF0;--grid:rgba(232,237,240,.06);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0E1A23;--surface:#16262F;--ink:#E8EDF0;--muted:#9FB0BA;--line:#2B3F4B;--accent:#FF7A33;--accent-ink:#0E1A23;--band:#091219;--band-ink:#E8EDF0;--grid:rgba(232,237,240,.06);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:.005em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.6rem;text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.logo small{font-family:var(--body);font-weight:500;font-size:.78rem;color:var(--muted)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--accent)}
+nav a.cta{background:var(--accent);color:var(--accent-ink);border:0}
+
+.hero{position:relative;padding:88px 0 72px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.8rem,8vw,6rem);font-weight:700;max-width:14ch;text-wrap:balance}
+.hero p{max-width:56ch;color:var(--muted);font-size:1.2rem;margin:22px 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:600 1rem var(--body);padding:14px 24px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.07)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:56px;border-top:2px solid var(--ink)}
+.facts div{padding:18px 20px 0 0}
+.facts strong{display:block;font-family:var(--display);font-size:1.4rem}
+.facts span{color:var(--muted);font-size:.95rem}
+
+section{padding:80px 0}
+.head{max-width:62ch;margin-bottom:40px}
+.head h2{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:700}
+.head p{color:var(--muted);margin:14px 0 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);padding:24px}
+.card h3{font-size:1.5rem;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:1rem}
+
+#equipos{background:var(--band);color:var(--band-ink)}
+#equipos .head p{color:#9FB0BA}
+.cat{border-top:1px solid #2B3F4B;padding:36px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+.cat:last-child{padding-bottom:0}
+.cat h3{font-size:2rem;color:var(--accent)}
+.cat>div>p{margin:10px 0 0;color:#9FB0BA;font-size:1rem}
+dl{margin:0;display:grid;gap:18px}
+dt{font-weight:600;font-size:1.05rem}
+dd{margin:2px 0 0;color:#B9C6CE;font-size:.98rem}
+dd b{color:var(--band-ink);font-weight:600}
+@media (max-width:760px){.cat{grid-template-columns:1fr;gap:18px}section{padding:56px 0}.hero{padding:56px 0 48px}}
+
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:start}
+@media (max-width:760px){.contact{grid-template-columns:1fr;gap:28px}}
+form{background:var(--surface);border:1px solid var(--line);padding:28px;display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+input,textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-bottom:2px solid var(--ink);padding:12px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:invalid:not(:placeholder-shown),textarea:invalid:not(:placeholder-shown){border-bottom-color:#C92A2A}
+.note{font-size:.88rem;color:var(--muted);margin:0}
+footer{background:var(--band);color:#9FB0BA;padding:28px 0;font-size:.92rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <header class="nav">
-    <div class="wrap navin">
-      <a class="brand" href="#inicio"><span class="mark"><span>D</span></span><span>DOMOTING<small>CONSTRUCCIÓN Y TECNOLOGÍA</small></span></a>
-      <nav class="links" id="links">
-        <a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#equipos">Equipos</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
-      </nav>
-      <button class="menu" id="menu" aria-label="Abrir menú">MENÚ</button>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio">DOMOTING <small>Construcción y Tecnología</small></a>
+    <nav aria-label="Principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios de construcción</a>
+      <a href="#equipos">Equipos</a>
+      <a class="cta" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="inicio" class="hero" style="padding-bottom:72px">
+  <div class="wrap">
+    <h1>Construimos con precisión y la verificamos con tecnología.</h1>
+    <p>DOMOTING ejecuta obras civiles y de edificación, y las respalda con equipos de ensayo e inspección que comprueban que lo construido cumple lo diseñado.</p>
+    <div class="btns">
+      <a class="btn primary" href="#contacto">Solicitar una cotización</a>
+      <a class="btn" href="#servicios">Ver servicios</a>
     </div>
-  </header>
+    <div class="facts">
+      <div><strong>Obra civil y edificación</strong><span>Desde la excavación hasta la entrega.</span></div>
+      <div><strong>Control de calidad medible</strong><span>Ensayos y registros que respaldan cada entrega.</span></div>
+      <div><strong>Inspección sin demoler</strong><span>Diagnóstico de estructuras existentes sin dañarlas.</span></div>
+    </div>
+  </div>
+</section>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">Ingeniería · Tecnología · Innovación</div>
-          <h1>Soluciones para una infraestructura <em>más inteligente.</em></h1>
-          <p class="lead">Integramos ingeniería especializada, instrumentación y tecnología para acompañar proyectos que requieren precisión, confiabilidad y visión de futuro.</p>
-          <div class="actions"><a class="btn primary" href="#servicios">CONOCE NUESTROS SERVICIOS</a><a class="btn secondary" href="#contacto">HABLEMOS DE TU PROYECTO</a></div>
-        </div>
-        <div class="visual" aria-label="Gráfico abstracto tecnológico">
-          <div class="orb"><div class="core"></div></div>
-          <div class="orbit-label ol1">MONITOREO INTELIGENTE</div><div class="orbit-label ol2">INGENIERÍA DE PRECISIÓN</div>
-        </div>
-      </div>
-    </section>
+<section id="servicios">
+  <div class="wrap">
+    <div class="head">
+      <h2>Servicios de construcción</h2>
+      <p>Trabajamos en obras civiles y edificación, con dirección técnica propia y control de calidad en cada etapa.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><h3>Edificación residencial</h3><p>Viviendas, conjuntos y edificios multifamiliares, de la cimentación a los acabados.</p></article>
+      <article class="card"><h3>Edificación comercial e industrial</h3><p>Locales, oficinas, bodegas y naves con estructura de hormigón armado o acero.</p></article>
+      <article class="card"><h3>Movimiento de tierras y cimentaciones</h3><p>Excavaciones, rellenos compactados, plataformas, zapatas, pilotes y muros de contención.</p></article>
+      <article class="card"><h3>Obras civiles</h3><p>Vías internas, aceras, drenaje pluvial y sanitario, canales y obras de protección.</p></article>
+      <article class="card"><h3>Rehabilitación y reforzamiento</h3><p>Reparación de estructuras dañadas, ampliaciones y adecuación de edificaciones existentes.</p></article>
+      <article class="card"><h3>Gerencia y fiscalización de obra</h3><p>Control de plazos, costos, calidad y seguridad para proyectos propios o de terceros.</p></article>
+    </div>
+  </div>
+</section>
 
-    <section id="nosotros" class="about">
-      <div class="wrap about-grid">
-        <div class="about-panel">
-          <div class="eyebrow">Quiénes somos</div>
-          <h3 style="font-size:25px;margin:15px 0 10px">Tecnología aplicada a desafíos reales.</h3>
-          <p>Conectamos conocimiento técnico, equipos especializados y soluciones de ingeniería para aportar valor en cada etapa de los proyectos.</p>
-          <div class="pillrow"><span class="pill">Ingeniería civil</span><span class="pill">Instrumentación</span><span class="pill">Tecnología</span></div>
-        </div>
-        <div>
-          <div class="eyebrow">DOMOTING · ECUADOR</div>
-          <h2>Un aliado técnico para proyectos exigentes.</h2>
-          <p>DOMOTING CONSTRUCCIÓN Y TECNOLOGÍA S.A.S. desarrolla y articula soluciones en ingeniería civil y tecnología especializada. Trabajamos con profesionales y proveedores para acercar herramientas de medición, diagnóstico y monitoreo a proyectos de infraestructura.</p>
-          <p>Nuestro enfoque combina criterio técnico, acompañamiento y selección de equipos adecuados para las necesidades de cada cliente.</p>
-        </div>
-      </div>
-    </section>
+<section id="equipos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Catálogo de equipos por tecnología</h2>
+      <p>Organizado por función técnica. Cada equipo se describe por el problema que ayuda a resolver en obra.</p>
+    </div>
 
-    <section id="servicios">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Qué hacemos</div><h2>Ingeniería y tecnología trabajando en conjunto.</h2><p>Servicios y soluciones orientados a mejorar la toma de decisiones, el control y el desempeño de proyectos.</p></div>
-        <div class="cards">
-          <article class="card"><div class="icon">⌁</div><h3>Ingeniería civil</h3><p>Apoyo técnico para proyectos de infraestructura, obras civiles, evaluación y soluciones constructivas.</p></article>
-          <article class="card"><div class="icon">⌖</div><h3>Monitoreo geotécnico y estructural</h3><p>Soluciones de instrumentación para observar deformaciones y comportamiento de taludes, túneles, muros, edificios y otras estructuras.</p></article>
-          <article class="card"><div class="icon">◉</div><h3>Instrumentación y medición</h3><p>Equipos y tecnologías para adquisición de datos, medición, diagnóstico y control de variables en campo.</p></article>
-          <article class="card"><div class="icon">⌘</div><h3>Equipamiento especializado</h3><p>Identificación y suministro de equipos técnicos para laboratorios, investigación, industria y aplicaciones de ingeniería.</p></article>
-          <article class="card"><div class="icon">✧</div><h3>Asesoría técnica</h3><p>Acompañamiento en la selección, configuración y puesta en marcha de soluciones y equipos especializados.</p></article>
-          <article class="card"><div class="icon">◎</div><h3>Integración tecnológica</h3><p>Articulación de herramientas, fabricantes y profesionales para responder a requerimientos específicos.</p></article>
-        </div>
-      </div>
-    </section>
+    <div class="cat">
+      <div><h3>Ensayos no destructivos</h3><p>Evalúan el estado de hormigón, acero y mampostería sin romper ni extraer material.</p></div>
+      <dl>
+        <div><dt>Ultrasonido para hormigón</dt><dd><b>Resuelve:</b> detectar vacíos, fisuras internas y baja compacidad, y estimar la uniformidad del elemento.</dd></div>
+        <div><dt>Esclerómetro (índice de rebote)</dt><dd><b>Resuelve:</b> comparar rápidamente la dureza superficial entre zonas y orientar dónde extraer núcleos.</dd></div>
+        <div><dt>Detector de armadura (pachómetro)</dt><dd><b>Resuelve:</b> ubicar varillas, medir recubrimiento y estimar su diámetro antes de perforar o reforzar.</dd></div>
+        <div><dt>Georradar de penetración</dt><dd><b>Resuelve:</b> mapear instalaciones embebidas, huecos y espesores de losas o pavimentos.</dd></div>
+        <div><dt>Medición de corrosión del acero</dt><dd><b>Resuelve:</b> identificar zonas con corrosión activa antes de que aparezcan manchas o desprendimientos.</dd></div>
+        <div><dt>Ensayo de adherencia (pull-off)</dt><dd><b>Resuelve:</b> verificar que morteros, recubrimientos y reparaciones queden bien adheridos al soporte.</dd></div>
+      </dl>
+    </div>
 
-    <section id="equipos" class="about">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Tecnología especializada</div><h2>Equipos para medir, analizar y comprender.</h2><p>Una oferta tecnológica que se adapta a los requerimientos de cada proyecto. Consulta disponibilidad, especificaciones y alternativas.</p></div>
-        <div class="equipment">
-          <article class="equip"><h3>Instrumentación geotécnica</h3><p>Instrumentos para monitoreo de desplazamientos, deformaciones y comportamiento del terreno.</p></article>
-          <article class="equip"><h3>Monitoreo estructural</h3><p>Sistemas y sensores para seguimiento de estructuras e infraestructura crítica.</p></article>
-          <article class="equip"><h3>Equipos de laboratorio</h3><p>Soluciones para investigación, análisis y control en laboratorios especializados.</p></article>
-          <article class="equip"><h3>Medición y detección</h3><p>Tecnología de medición, inspección y detección para aplicaciones técnicas e industriales.</p></article>
-        </div>
-      </div>
-    </section>
+    <div class="cat">
+      <div><h3>Robótica e inspección</h3><p>Llegan a lugares peligrosos o inaccesibles y documentan lo que encuentran.</p></div>
+      <dl>
+        <div><dt>Drones de inspección</dt><dd><b>Resuelve:</b> revisar fachadas, cubiertas, puentes y taludes sin andamios ni trabajos en altura.</dd></div>
+        <div><dt>Robots de inspección en tuberías y alcantarillas</dt><dd><b>Resuelve:</b> localizar obstrucciones, roturas y contrapendientes sin excavar.</dd></div>
+        <div><dt>Robots trepadores para estructuras</dt><dd><b>Resuelve:</b> inspeccionar muros, tanques y estructuras metálicas verticales con registro de imagen.</dd></div>
+        <div><dt>Cámaras de inspección con sonda</dt><dd><b>Resuelve:</b> ver el interior de cavidades, ductos y espacios confinados con acceso mínimo.</dd></div>
+      </dl>
+    </div>
 
-    <section id="proyectos" class="projects">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Experiencia y aplicaciones</div><h2>Tecnología al servicio de la infraestructura.</h2><p>Áreas de aplicación en las que la instrumentación y el criterio de ingeniería aportan información para decisiones mejor fundamentadas.</p></div>
-        <div class="project-grid">
-          <article class="project"><span>Infraestructura</span><h3>Monitoreo de túneles y obras subterráneas</h3></article>
-          <article class="project"><span>Geotecnia</span><h3>Seguimiento de taludes y zonas inestables</h3></article>
-          <article class="project"><span>Estructuras</span><h3>Control de deformaciones y comportamiento estructural</h3></article>
-        </div>
-        <p style="font-size:12px;color:#8da5ba;margin-top:16px">Los casos, fotografías y datos específicos de proyectos se incorporarán una vez aprobados para publicación.</p>
-      </div>
-    </section>
+    <div class="cat">
+      <div><h3>Termografía y detección de humedad</h3><p>Muestran problemas ocultos mediante diferencias de temperatura y contenido de agua.</p></div>
+      <dl>
+        <div><dt>Cámara termográfica</dt><dd><b>Resuelve:</b> detectar filtraciones, puentes térmicos, desprendimientos de revestimientos y fallas eléctricas por sobrecalentamiento.</dd></div>
+        <div><dt>Medidor de humedad en materiales</dt><dd><b>Resuelve:</b> confirmar si un muro o losa está seco antes de pintar, impermeabilizar o instalar pisos.</dd></div>
+      </dl>
+    </div>
 
-    <section>
-      <div class="wrap">
-        <div class="cta"><div><div class="eyebrow">Conversemos</div><h2>¿Tienes un desafío técnico?</h2><p>Cuéntanos qué necesitas y exploremos una solución adecuada para tu proyecto.</p></div><a class="btn primary" href="mailto:clientes@domotingec.com?subject=Consulta%20desde%20la%20web%20DOMOTING">CONTACTAR A DOMOTING</a></div>
-      </div>
-    </section>
+    <div class="cat">
+      <div><h3>Topografía, escaneo y monitoreo</h3><p>Capturan la geometría real de la obra y siguen su comportamiento en el tiempo.</p></div>
+      <dl>
+        <div><dt>Escáner láser 3D</dt><dd><b>Resuelve:</b> comparar lo construido con el diseño, obtener planos de estructuras existentes y calcular volúmenes.</dd></div>
+        <div><dt>Estación total y GNSS</dt><dd><b>Resuelve:</b> replantear ejes y niveles con exactitud y controlar deformaciones de la obra.</dd></div>
+        <div><dt>Sensores de inclinación y fisuras</dt><dd><b>Resuelve:</b> vigilar si una grieta crece o una estructura se desplaza, con alertas antes de que sea un riesgo.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
 
-    <section id="contacto" class="about">
-      <div class="wrap">
-        <div class="section-head"><div class="eyebrow">Contacto</div><h2>Estamos listos para escuchar tu proyecto.</h2></div>
-        <div class="contact">
-          <div><p style="color:var(--muted)">Para consultas comerciales, requerimientos técnicos o información sobre equipos y servicios, escríbenos.</p></div>
-          <div class="contactbox">
-            <div class="contactline"><strong>Correo electrónico</strong><a href="mailto:clientes@domotingec.com">clientes@domotingec.com</a></div>
-            <div class="contactline"><strong>Sitio web</strong>domotingec.com</div>
-            <div class="contactline"><strong>Empresa</strong>DOMOTING CONSTRUCCIÓN Y TECNOLOGÍA S.A.S.</div>
-            <div class="contactline"><strong>Ubicación</strong>Ecuador</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<section id="contacto">
+  <div class="wrap contact">
+    <div class="head" style="margin:0">
+      <h2>Contacto</h2>
+      <p>Cuéntanos qué necesitas. Al enviar el formulario se abrirá WhatsApp con tu mensaje listo para enviar a nuestro equipo.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Nombre
+        <input type="text" name="nombre" autocomplete="name" placeholder=" " required minlength="3">
+      </label>
+      <label>Teléfono
+        <input type="tel" name="telefono" autocomplete="tel" placeholder=" " required pattern="[0-9+()\s\-]{7,20}" inputmode="tel">
+      </label>
+      <label>Mensaje
+        <textarea name="mensaje" placeholder=" " required minlength="10"></textarea>
+      </label>
+      <button class="btn primary" type="submit">Enviar por WhatsApp</button>
+      <p class="note" id="estado" role="status">Todos los campos son obligatorios.</p>
+    </form>
+  </div>
+</section>
+</main>
 
-  <footer><div class="wrap foot"><span>© <span id="year"></span> DOMOTING CONSTRUCCIÓN Y TECNOLOGÍA S.A.S.</span><span>INGENIERÍA · TECNOLOGÍA · INNOVACIÓN</span></div></footer>
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('menu').addEventListener('click',()=>document.getElementById('links').classList.toggle('open'));
-    document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
-  </script>
+<footer>
+  <div class="wrap">© <span id="anio">2026</span> DOMOTING Construcción y Tecnología. Todos los derechos reservados.</div>
+</footer>
+
+<script>
+// Reemplaza por el número de WhatsApp de la empresa: código de país + número, solo dígitos (ej. 593991234567).
+var WHATSAPP_NUMERO = "+593992367000";
+
+document.getElementById("anio").textContent = new Date().getFullYear();
+
+var form = document.getElementById("form");
+var estado = document.getElementById("estado");
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    estado.textContent = "Revisa los campos marcados: nombre, teléfono y mensaje son obligatorios.";
+    return;
+  }
+  var d = new FormData(form);
+  var texto =
+    "Hola, soy " + d.get("nombre").trim() + ".\n" +
+    "Teléfono: " + d.get("telefono").trim() + "\n\n" +
+    d.get("mensaje").trim();
+  var url = "https://wa.me/" + WHATSAPP_NUMERO + "?text=" + encodeURIComponent(texto);
+  estado.textContent = "Abriendo WhatsApp…";
+  var w = window.open(url, "_blank", "noopener");
+  if (!w) { window.location.href = url; }
+});
+</script>
 </body>
 </html>
