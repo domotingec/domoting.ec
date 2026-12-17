@@ -34,7 +34,12 @@
     .equip::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,13,23,.30) 0%,rgba(4,13,23,.70) 36%,rgba(4,13,23,.96) 100%)}
     .equip:hover{transform:translateY(-4px);border-color:rgba(50,213,238,.7)}.equip:hover::before{transform:scale(1.04)}
     .equip h3{margin:0 0 8px;color:#fff;font-size:25px;text-shadow:0 2px 12px rgba(0,0,0,.55)}
-    .equip p{margin:0;color:#e0eaf4;font-size:14px;line-height:1.55;text-shadow:0 1px 8px rgba(0,0,0,.65)}.projects{background:linear-gradient(180deg,#091a2a,#071321)}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project{min-height:185px;padding:23px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(27,76,112,.45),rgba(10,27,44,.9));display:flex;flex-direction:column;justify-content:flex-end}.project span{color:var(--cyan);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.project h3{margin:7px 0 0;font-size:18px}
+    .equip p{margin:0;color:#e0eaf4;font-size:14px;line-height:1.55;text-shadow:0 1px 8px rgba(0,0,0,.65)}.projects{background:linear-gradient(180deg,#091a2a,#071321)}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;padding:23px;border:1px solid rgba(144,190,224,.24);border-radius:8px;background:#0d2033;color:inherit;text-decoration:none;transition:transform .25s,border-color .25s}
+    .project::before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--project-image);background-size:cover;background-position:center;transition:transform .45s}
+    .project::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,13,23,.05) 0%,rgba(4,13,23,.45) 45%,rgba(4,13,23,.92) 100%)}
+    .project:hover,.project:focus-visible{transform:translateY(-4px);border-color:rgba(50,213,238,.65)}.project:hover::before,.project:focus-visible::before{transform:scale(1.045)}
+    .project:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+    .project h3::after{content:" \2192";color:var(--cyan);display:inline-block;transition:transform .25s}.project:hover h3::after,.project:focus-visible h3::after{transform:translateX(5px)}.project span{text-shadow:0 1px 8px rgba(0,0,0,.6);color:var(--cyan);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.project h3{margin:7px 0 0;font-size:18px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45)}
     .cta{padding:55px;background:linear-gradient(110deg,rgba(31,139,176,.2),rgba(35,100,180,.18));border:1px solid rgba(50,213,238,.3);border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta h2{font-size:clamp(25px,3vw,36px);line-height:1.15;margin:9px 0}.cta p{color:var(--muted);margin:0}.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px}.contactbox{padding:27px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.contactbox p{color:var(--muted);font-size:14px}.contactline{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}.contactline:last-child{border:0}.contactline strong{display:block;color:var(--cyan);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
     footer{border-top:1px solid var(--line);padding:27px 0;color:#8da5ba;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
@@ -42,7 +47,7 @@
     .equip ul{list-style:none;margin:16px 0 0;padding:0}.equip ul{position:relative;z-index:1}.equip li{padding:14px 0;border-top:1px solid rgba(220,238,250,.24);color:#e0eaf4;font-size:14px;line-height:1.55;text-shadow:0 1px 7px rgba(0,0,0,.65)}.equip li strong{display:block;color:#fff;font-size:15px;margin-bottom:4px}.equip li b{color:#63e4f2;font-weight:800}
     .subhead{margin:0 0 16px;color:var(--cyan);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:800}
     .trust-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
-    .mapbox{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.mapbox svg{display:block;width:100%;height:auto;max-height:430px}.mapbox .land{fill:rgba(50,213,238,.08);stroke:rgba(50,213,238,.5);stroke-width:1.2}.mapbox .pin{fill:var(--cyan)}.mapbox .ring{fill:none;stroke:rgba(50,213,238,.4)}.mapbox text{fill:#cceaff;font-size:10px;letter-spacing:.08em;font-family:inherit}
+    .mapbox{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.mapbox svg{display:block;width:100%;height:auto;max-height:540px}.mapbox .land{fill:rgba(50,213,238,.08);stroke:rgba(50,213,238,.5);stroke-width:1.2}.mapbox .pin{fill:var(--cyan)}.mapbox .ring{fill:none;stroke:rgba(50,213,238,.4)}.mapbox text{fill:#cceaff;font-size:10px;letter-spacing:.08em;font-family:inherit}
     .logos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.logo-slot{min-height:92px;padding:16px;border:1px dashed rgba(50,213,238,.35);border-radius:8px;background:rgba(13,32,51,.7);display:flex;flex-direction:column;justify-content:center}.logo-slot span{color:var(--cyan);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.logo-slot strong{font-size:14px;margin-top:4px}
     .note{font-size:12px;color:#8da5ba;margin-top:16px}
     form.contactbox{display:grid;gap:16px}.field{display:grid;gap:6px}.field label{color:var(--cyan);font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}.field input,.field textarea{width:100%;font:inherit;font-size:14px;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px}.field textarea{min-height:120px;resize:vertical}.field input:focus,.field textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}.field input::placeholder,.field textarea::placeholder{color:#6f8aa1}
@@ -51,7 +56,13 @@
     .entity-item{padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:rgba(13,32,51,.6);font-size:13px;color:var(--text)}
     .private-desc{padding:18px;border:1px dashed rgba(50,213,238,.35);border-radius:8px;background:rgba(13,32,51,.7);color:var(--muted);font-size:14px;line-height:1.55}
 
-    @media(max-width:800px){.links{display:none;position:absolute;top:100px;left:0;right:0;background:#091a2a;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.hero{padding:75px 0 55px}.hero-grid,.about-grid,.contact,.trust-grid{grid-template-columns:1fr}.visual{min-height:300px}.cards,.project-grid{grid-template-columns:1fr 1fr}.about-grid{gap:30px}.cta{padding:30px;align-items:flex-start;flex-direction:column}.equipment{grid-template-columns:1fr}.entity-list{grid-template-columns:1fr}.brand img{height:64px;max-width:300px}}
+    /* Mapa: recuadro insular */
+    .mapbox .inset{fill:rgba(50,213,238,.04);stroke:rgba(50,213,238,.4);stroke-width:1;stroke-dasharray:4 3}
+    .mapbox .tagbg{fill:var(--panel)}.mapbox .tag{font-size:7.5px;fill:var(--cyan);letter-spacing:.1em}
+    .mapbox .isle ellipse,.mapbox .isle circle{fill:rgba(50,213,238,.14);stroke:rgba(50,213,238,.55);stroke-width:1.1}
+    .mapbox .sub{font-size:8.5px;fill:#8da5ba;letter-spacing:.06em}.mapbox .isla-nombre{font-size:10px}.mapbox .land ~ text,.mapbox .mainland text{font-size:11.5px}
+    .map-note{margin:12px 0 0;font-size:11px;color:#8da5ba}
+        @media(max-width:800px){.links{display:none;position:absolute;top:100px;left:0;right:0;background:#091a2a;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.hero{padding:75px 0 55px}.hero-grid,.about-grid,.contact,.trust-grid{grid-template-columns:1fr}.visual{min-height:300px}.cards,.project-grid{grid-template-columns:1fr 1fr}.about-grid{gap:30px}.cta{padding:30px;align-items:flex-start;flex-direction:column}.equipment{grid-template-columns:1fr}.entity-list{grid-template-columns:1fr}.brand img{height:64px;max-width:300px}}
     @media(max-width:520px){.wrap{width:min(100% - 30px,1160px)}section{padding:65px 0}.cards,.equipment,.project-grid,.logos{grid-template-columns:1fr}.hero h1{font-size:43px}.visual{min-height:260px}.orb{width:245px}.ol1{right:0}.ol2{left:0}.cta{padding:24px}.brand img{height:52px;max-width:240px}}
 
     /* Tarjetas de catálogo interactivas */
@@ -136,23 +147,6 @@
         <div class="visual" aria-label="Gráfico abstracto tecnológico">
           <div class="orb"><div class="core"></div></div>
           <div class="orbit-label ol1">OBRA CIVIL Y EDIFICACIÓN</div><div class="orbit-label ol2">VENTA DE EQUIPOS</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="about" aria-label="Presentación corporativa">
-      <div class="wrap about-grid">
-        <div class="about-panel">
-          <div class="eyebrow">Quiénes somos</div>
-          <h3 style="font-size:25px;margin:15px 0 10px">Construcción como servicio. Tecnología como equipamiento.</h3>
-          <p>Dos líneas claras: ejecutamos obras y suministramos los equipos que la ingeniería necesita para medir, detectar e inspeccionar.</p>
-          <div class="pillrow"><span class="pill">Obras civiles</span><span class="pill">Edificación</span><span class="pill">Venta de equipos</span></div>
-        </div>
-        <div>
-          <div class="eyebrow">DOMOTING · ECUADOR</div>
-          <h2>Un aliado para construir bien y equipar mejor.</h2>
-          <p>DOMOTING CONSTRUCCIÓN Y TECNOLOGÍA presta servicios de construcción de obras civiles y edificación. La tecnología forma parte de nuestra oferta como venta de equipos, seleccionados por su función técnica y solución de problemas.</p>
-          <p>Te acompañamos desde la definición de la necesidad hasta la entrega de la obra o del equipamiento.</p>
         </div>
       </div>
     </section>
@@ -385,11 +379,12 @@
       <div class="wrap">
         <div class="section-head"><div class="eyebrow">Proyectos</div><h2>Equipamiento completo, porque trabajamos con diversas marcas.</h2><p>Seleccionamos y reunimos en un mismo proyecto los equipos que cada laboratorio u obra necesita.</p></div>
         <div class="project-grid">
-          <article class="project"><span>Laboratorio</span><h3>Química</h3></article>
-          <article class="project"><span>Laboratorio</span><h3>Geofísica</h3></article>
-          <article class="project"><span>Laboratorio</span><h3>Geotecnia</h3></article>
-          <article class="project"><span>Laboratorio</span><h3>Industriales</h3></article>
-          <article class="project"><span>Equipamiento</span><h3>Ingeniería civil</h3></article>
+          <a class="project" href="https://w.app/domoting" target="_blank" rel="noopener" aria-label="Química: consultar por WhatsApp" style="--project-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230b2a40%22/%3E%3Cstop offset=%221%22 stop-color=%22%23123c5e%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22600%22 height=%22400%22 fill=%22url(%23g)%22/%3E%3Cg fill=%22none%22 stroke=%22%2332d5ee%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.9%22%3E%0A%3Cpath d=%22M120 90h50M135 90v70l-55 100a18 18 0 0 0 16 27h112a18 18 0 0 0 16-27l-55-100V90%22/%3E%0A%3Cpath d=%22M98 235h134%22 stroke-opacity=%22.6%22/%3E%3Ccircle cx=%22150%22 cy=%22215%22 r=%226%22/%3E%3Ccircle cx=%22178%22 cy=%22195%22 r=%224%22/%3E%3Ccircle cx=%22160%22 cy=%22170%22 r=%223%22/%3E%0A%3Cpath d=%22M300 110h46v150a23 23 0 0 1-46 0z%22/%3E%3Cpath d=%22M300 200h46%22 stroke-opacity=%22.6%22/%3E%3Cpath d=%22M296 110h54%22/%3E%0A%3Cg stroke-opacity=%22.75%22%3E%3Cpath d=%22M440 90l36-21 36 21v42l-36 21-36-21z%22/%3E%3Cpath d=%22M512 132l36 21v42%22/%3E%3Ccircle cx=%22548%22 cy=%22200%22 r=%229%22/%3E%3Ccircle cx=%22440%22 cy=%2290%22 r=%227%22/%3E%3Ccircle cx=%22476%22 cy=%22153%22 r=%227%22/%3E%3C/g%3E%0A%3Cg stroke-opacity=%22.35%22%3E%3Ccircle cx=%22400%22 cy=%22300%22 r=%2216%22/%3E%3Ccircle cx=%22450%22 cy=%22270%22 r=%229%22/%3E%3Ccircle cx=%22500%22 cy=%22310%22 r=%2212%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"><span>Laboratorio</span><h3>Química</h3></a>
+          <a class="project" href="https://w.app/domoting" target="_blank" rel="noopener" aria-label="Geofísica: consultar por WhatsApp" style="--project-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230a2338%22/%3E%3Cstop offset=%221%22 stop-color=%22%230f3a52%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22600%22 height=%22400%22 fill=%22url(%23g)%22/%3E%3Cg fill=%22none%22 stroke=%22%2332d5ee%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.9%22%3E%0A%3Cpath d=%22M0 120h70l15-45 25 90 25-70 20 40 20-30 18 15h60l15-60 25 110 25-90 18 25h40l15-40 25 80 20-50 18 20h70l14-30 22 60 20-40 20 10h70%22 stroke-width=%223.5%22/%3E%0A%3Cg stroke-opacity=%22.5%22%3E%3Cpath d=%22M0 210c100-20 160 20 300 0s200-20 300 5%22/%3E%3Cpath d=%22M0 250c100-15 170 20 300 0s200-18 300 6%22/%3E%3Cpath d=%22M0 290c110-10 160 20 300 0s200-14 300 6%22/%3E%3C/g%3E%0A%3Cg stroke-opacity=%22.7%22%3E%3Cpath d=%22M300 330v-60%22/%3E%3Cpath d=%22M270 270a40 40 0 0 1 60 0%22/%3E%3Cpath d=%22M245 262a70 70 0 0 1 110 0%22 stroke-opacity=%22.5%22/%3E%3Cpath d=%22M220 254a100 100 0 0 1 160 0%22 stroke-opacity=%22.3%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"><span>Laboratorio</span><h3>Geofísica</h3></a>
+          <a class="project" href="https://w.app/domoting" target="_blank" rel="noopener" aria-label="Geotecnia: consultar por WhatsApp" style="--project-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230c2438%22/%3E%3Cstop offset=%221%22 stop-color=%22%2316394f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22600%22 height=%22400%22 fill=%22url(%23g)%22/%3E%3Cg fill=%22none%22 stroke=%22%2332d5ee%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.9%22%3E%0A%3Cpath d=%22M0 150c120-14 200 12 300 0s200-14 300 2%22/%3E%0A%3Cg stroke-opacity=%22.5%22%3E%3Cpath d=%22M0 200c110-10 190 12 300 0s210-12 300 0%22/%3E%3Cpath d=%22M0 250c110-10 190 12 300 0s210-12 300 0%22/%3E%3Cpath d=%22M0 300c110-10 190 12 300 0s210-12 300 0%22/%3E%3C/g%3E%0A%3Cpath d=%22M170 150V50m0 0l-40 20m40-20l40 20M135 50h70%22 stroke-opacity=%22.85%22/%3E%3Cpath d=%22M170 150v140m-10-140v140m20-140v140%22 stroke-opacity=%22.6%22/%3E%0A%3Cg stroke-opacity=%22.7%22%3E%3Cpath d=%22M420 120v190M450 120v190M420 120h30%22/%3E%3Cpath d=%22M405 120h60%22/%3E%3Cpath d=%22M420 190h30M420 250h30%22 stroke-opacity=%22.5%22/%3E%3C/g%3E%0A%3Cg fill=%22%2332d5ee%22 stroke=%22none%22 opacity=%22.35%22%3E%3Ccircle cx=%2290%22 cy=%22230%22 r=%224%22/%3E%3Ccircle cx=%22250%22 cy=%22270%22 r=%223%22/%3E%3Ccircle cx=%22330%22 cy=%22220%22 r=%224%22/%3E%3Ccircle cx=%22520%22 cy=%22270%22 r=%223%22/%3E%3Ccircle cx=%22560%22 cy=%22215%22 r=%224%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"><span>Laboratorio</span><h3>Geotecnia</h3></a>
+          <a class="project" href="https://w.app/domoting" target="_blank" rel="noopener" aria-label="Industriales: consultar por WhatsApp" style="--project-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230b2236%22/%3E%3Cstop offset=%221%22 stop-color=%22%2314364c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22600%22 height=%22400%22 fill=%22url(%23g)%22/%3E%3Cg fill=%22none%22 stroke=%22%2332d5ee%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.9%22%3E%0A%3Cg transform=%22translate(170 150)%22%3E%3Ccircle r=%2252%22/%3E%3Ccircle r=%2220%22/%3E%3Cpath d=%22M0-52v-18M0 52v18M-52 0h-18M52 0h18M-37-37l-13-13M37 37l13 13M-37 37l-13 13M37-37l13-13%22 stroke-width=%229%22/%3E%3C/g%3E%0A%3Cg transform=%22translate(310 205)%22 stroke-opacity=%22.8%22%3E%3Ccircle r=%2236%22/%3E%3Ccircle r=%2213%22/%3E%3Cpath d=%22M0-36v-13M0 36v13M-36 0h-13M36 0h13M-25-25l-9-9M25 25l9 9M-25 25l-9 9M25-25l9-9%22 stroke-width=%228%22/%3E%3C/g%3E%0A%3Cg stroke-opacity=%22.6%22%3E%3Cpath d=%22M400 100h120v90h-60v110%22/%3E%3Cpath d=%22M412 112h96v66h-60v134%22 stroke-opacity=%22.4%22/%3E%3Ccircle cx=%22520%22 cy=%22100%22 r=%229%22/%3E%3Ccircle cx=%22460%22 cy=%22300%22 r=%229%22/%3E%3C/g%3E%0A%3Cpath d=%22M40 340h520%22 stroke-opacity=%22.4%22/%3E%3C/g%3E%3C/svg%3E')"><span>Laboratorio</span><h3>Industriales</h3></a>
+          <a class="project" href="https://w.app/domoting" target="_blank" rel="noopener" aria-label="Ingeniería civil: consultar por WhatsApp" style="--project-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230a2338%22/%3E%3Cstop offset=%221%22 stop-color=%22%23123b55%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22600%22 height=%22400%22 fill=%22url(%23g)%22/%3E%3Cg fill=%22none%22 stroke=%22%2332d5ee%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.9%22%3E%0A%3Cpath d=%22M20 250h560%22/%3E%3Cpath d=%22M60 250v-90M300 250v-90M540 250v-90%22 stroke-opacity=%22.8%22/%3E%0A%3Cpath d=%22M60 160c80 60 160 60 240 0 80 60 160 60 240 0%22 /%3E%0A%3Cg stroke-opacity=%22.45%22%3E%3Cpath d=%22M120 250v-38M180 250v-6M240 250v-26M360 250v-38M420 250v-6M480 250v-26%22/%3E%3C/g%3E%0A%3Cg stroke-opacity=%22.7%22%3E%3Cpath d=%22M60 300h100v50H60zM200 300h340%22/%3E%3Cpath d=%22M450 90h60v70h-60z%22/%3E%3Cpath d=%22M450 110h60M450 130h60%22/%3E%3Cpath d=%22M360 60l20-20 20 20v100h-40z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"><span>Equipamiento</span><h3>Ingeniería civil</h3></a>
+          <a class="project" href="https://w.app/domoting" target="_blank" rel="noopener" aria-label="Forestal: consultar por WhatsApp" style="--project-image:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 400%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230a2a30%22/%3E%3Cstop offset=%221%22 stop-color=%22%23104448%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22600%22 height=%22400%22 fill=%22url(%23g)%22/%3E%3Cg fill=%22none%22 stroke=%22%2332d5ee%22 stroke-width=%223%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.9%22%3E%0A%3Cg stroke-opacity=%22.9%22%3E%3Cpath d=%22M130 280V180M130 100l-34 54h20l-30 46h28l-26 40h84l-26-40h28l-30-46h20z%22/%3E%3Cpath d=%22M300 290V190M300 70l-42 64h26l-36 56h34l-30 48h96l-30-48h34l-36-56h26z%22/%3E%3Cpath d=%22M470 280V190M470 110l-30 48h18l-26 40h24l-22 34h72l-22-34h24l-26-40h18z%22/%3E%3C/g%3E%0A%3Cg stroke-opacity=%22.4%22%3E%3Cpath d=%22M0 300c120-30 220-24 320 0s200 24 280 0%22/%3E%3Cpath d=%22M0 340c120-26 220-20 320 0s200 20 280 0%22/%3E%3C/g%3E%0A%3Ccircle cx=%22520%22 cy=%2270%22 r=%2226%22 stroke-opacity=%22.5%22/%3E%3C/g%3E%3C/svg%3E')"><span>LABORATORIO</span><h3>Forestal</h3></a>
         </div>
         <div class="cta" style="margin-top:28px">
           <div><div class="eyebrow">Soluciones integrales</div><h2>Cuéntanos qué necesitas equipar.</h2><p>Solicita una propuesta completa de equipamiento para tu laboratorio o proyecto de ingeniería civil.</p></div>
@@ -404,7 +399,8 @@
         <div class="section-head"><div class="eyebrow">Entidades de confianza</div><h2>Instituciones públicas y empresas privadas que confían en DOMOTING.</h2><p>Entidades nacionales con las que hemos trabajado y los puntos del país donde hemos estado presentes.</p></div>
         <div class="trust-grid">
           <div class="mapbox">
-            <svg viewBox="0 0 320 345" role="img" aria-label="Esquema referencial del territorio ecuatoriano con ciudades donde hemos trabajado">
+            <svg viewBox="0 0 420 345" role="img" aria-label="Esquema referencial del Ecuador continental con ciudades donde hemos trabajado y, a la izquierda y en un recuadro aparte, la provincia insular de Galápagos">
+              <g class="mainland" transform="translate(100 0)">
               <polygon class="land" points="120,8 182,42 218,62 250,68 296,88 307,151 234,213 177,234 156,260 140,291 109,328 88,291 47,260 62,223 16,197 21,164 26,133 62,83 78,34"/>
               <g>
                 <!-- QUITO -->
@@ -416,15 +412,36 @@
                 <!-- CUENCA -->
                 <circle class="ring" cx="114" cy="234" r="11"/><circle class="pin" cx="114" cy="234" r="4"/><text x="126" y="238">CUENCA</text>
                 <!-- MACHALA -->
-                <circle class="ring" cx="72" cy="250" r="11"/><circle class="pin" cx="72" cy="250" r="4"/><text x="20" y="255">MACHALA</text>
+                <circle class="ring" cx="72" cy="250" r="11"/><circle class="pin" cx="72" cy="250" r="4"/><text x="2" y="255">MACHALA</text>
                 <!-- LOJA -->
                 <circle class="ring" cx="104" cy="291" r="11"/><circle class="pin" cx="104" cy="291" r="4"/><text x="116" y="295">LOJA</text>
                 <!-- NAPO (oriente) -->
                 <circle class="ring" cx="210" cy="120" r="11"/><circle class="pin" cx="210" cy="120" r="4"/><text x="222" y="116">NAPO</text>
-                <!-- GALÁPAGOS (islas) -->
-                <circle class="ring" cx="28" cy="180" r="11"/><circle class="pin" cx="28" cy="180" r="4"/><text x="8" y="205">GALÁPAGOS</text>
+              </g>
+              </g>
+              <!-- RECUADRO INSULAR: GALÁPAGOS (a la izquierda del continente, sin escala) -->
+              <g class="inset-group">
+                <rect class="inset" x="6" y="110" width="100" height="125" rx="8"/>
+                <rect class="tagbg" x="14" y="103" width="84" height="14"/>
+                <text class="tag" x="18" y="113">REGIÓN INSULAR</text>
+                <g class="isle">
+                  <ellipse cx="26" cy="150" rx="6" ry="8"/>
+                  <ellipse cx="46" cy="150" rx="7" ry="17" transform="rotate(-20 46 150)"/>
+                  <ellipse cx="38" cy="178" rx="9" ry="6"/>
+                  <ellipse cx="66" cy="146" rx="8" ry="6"/>
+                  <ellipse cx="72" cy="168" rx="9" ry="7"/>
+                  <ellipse cx="58" cy="190" rx="4" ry="3.5"/>
+                  <ellipse cx="94" cy="176" rx="8" ry="5" transform="rotate(20 94 176)"/>
+                  <ellipse cx="88" cy="194" rx="4" ry="3"/>
+                  <ellipse cx="88" cy="134" rx="4" ry="3.5"/>
+                  <circle cx="70" cy="130" r="3"/><circle cx="80" cy="124" r="2.5"/>
+                </g>
+                <circle class="ring" cx="72" cy="168" r="10"/><circle class="pin" cx="72" cy="168" r="4"/>
+                <text class="isla-nombre" x="56" y="214" text-anchor="middle">GALÁPAGOS</text>
+                <text class="sub" x="56" y="226" text-anchor="middle">Provincia insular</text>
               </g>
             </svg>
+            <p class="map-note">Recuadro insular sin escala: Galápagos se ubica a unos 1.000 km al oeste del continente.</p>
           </div>
           <div>
             <p class="subhead">Sector público</p>
